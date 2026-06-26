@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blackjack-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: blackjack-dealer
+  template:
+    metadata:
+      labels:
+        app: blackjack-dealer
+    spec:
+      containers:
+      - name: blackjack-container
+        image: localhost:32000/blackjack-dealer:v4
+        ports:
+        - containerPort: 5000
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 5000
+          initialDelaySeconds: 3
+          periodSeconds: 5

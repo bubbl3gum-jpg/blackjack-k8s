@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+venv/
+*.tar.gz
+
+# OS junk
+.DS_Store
+
+# school report (kept local, may contain personal info)
+project report.doc
+*.doc
